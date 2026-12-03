@@ -26,7 +26,8 @@ jobs:
       fail-fast: false
       matrix:
         python-version: ["3.9"]
-    runs-on: ubuntu-latest
+    # Pinned: actions/setup-python ships no Python 3.9 build for Ubuntu 26.04 (ubuntu-latest).
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
