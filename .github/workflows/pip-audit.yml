@@ -29,6 +29,9 @@ jobs:
     # Pinned: actions/setup-python ships no Python 3.9 build for Ubuntu 26.04 (ubuntu-latest).
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      # Poetry runs under the runner's system Python; make it build the venv with the matrix Python instead.
+      POETRY_VIRTUALENVS_PREFER_ACTIVE_PYTHON: "true"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -38,6 +41,10 @@ jobs:
           python-version: ${{ matrix.python-version }}
           # Poetry >= 2.3 bundles a virtualenv that cannot create Python 3.9 environments.
           version: 2.1.2
+
+      - name: Check the audited environment uses the matrix Python
+        run: |
+          poetry run python -c "import sys; v = '%d.%d' % sys.version_info[:2]; assert v == '${{ matrix.python-version }}', sys.version"
 
       - name: Audit dependencies with pip-audit
         # pip-audit checks the pinned packages of the locked environment against the
