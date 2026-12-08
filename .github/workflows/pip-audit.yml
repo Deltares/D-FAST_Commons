@@ -20,13 +20,14 @@ concurrency:
 
 jobs:
   pip-audit:
-    # poetry.lock can resolve different package versions per python version, so every python version of the test
-    # matrix in ci.yml is audited.
+    # poetry.lock can resolve different package versions per python version, so each audited python version gets its
+    # own job. Python 3.9 and 3.10 are tested in ci.yml but not audited: the fixed releases of several packages need a
+    # newer Python, so those jobs could never pass (see issue #8).
     strategy:
       fail-fast: false
       matrix:
         python-version: ["3.11", "3.12", "3.13", "3.14"]
-    # Pinned: actions/setup-python ships no Python 3.9 build for Ubuntu 26.04 (ubuntu-latest).
+    # Pinned to a fixed runner image so the available Python builds do not change under the audit.
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
