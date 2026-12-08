@@ -21,6 +21,11 @@ pytest-cov = "^5.0"
 pyfakefs = "^5.1.0"
 pre-commit = "^4.2.0"
 commitizen = "^4.8.3"
+# Soup Sieve 2.10 has open advisories fixed only in 4.x, which needs Python >= 3.11.5.
+soupsieve = [
+    { version = ">=4.0.0", python = ">=3.11.5" },
+    { version = "<4.0.0", python = "<3.11.5" },
+]
 
 [tool.poetry.group.docs.dependencies]
 mkdocs = "^1.2"
