@@ -36,8 +36,7 @@ jobs:
         uses: Deltares-research/github-actions/actions/python-setup/poetry@35542e0d629396ac64162d8a5df6110484009147 # poetry/v1.1.2
         with:
           python-version: ${{ matrix.python-version }}
-          # Poetry >= 2.3 bundles a virtualenv that cannot create Python 3.9 environments.
-          version: 2.1.2
+          version: 2.5.2
 
       - name: Install the locked environment into a venv of the matrix Python
         # Poetry runs under the runner's system Python and builds its own virtualenv with it, ignoring setup-python,
